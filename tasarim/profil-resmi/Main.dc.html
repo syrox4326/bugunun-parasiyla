@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Profil resmi A – Dönüşüm halkası</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 800px; height: 800px; background: {{bg}}; display: flex; align-items: center; justify-content: center">
+<svg width="480" height="480" viewBox="-100 -100 200 200" role="img" aria-label="Dairesel ok içinde Türk lirası simgesi">
+<path d="M 40 -69.28 A 80 80 0 1 1 -40 -69.28" fill="none" stroke="{{accent}}" stroke-width="10" stroke-linecap="round"></path>
+<polygon points="-24.5,-78.5 -48.2,-77.2 -35.6,-57.6" fill="{{accent}}"></polygon>
+<path d="M -8 -46 L -8 36 Q -8 48 5 46 Q 34 40 38 4" fill="none" stroke="#F4EEE2" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M -28 -2 L 22 -21 M -28 18 L 22 -1" fill="none" stroke="#F4EEE2" stroke-width="10" stroke-linecap="round"></path>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"bg":{"editor":"color","default":"#0F2A22","options":["#0F2A22","#101828","#1A1A1A"]},"accent":{"editor":"color","default":"#D4A84B","options":["#D4A84B","#E8C46A","#C9853A"]},"$preview":{"width":800,"height":800}}'>
+class Component extends DCLogic {
+renderVals() {
+return { bg: this.props.bg ?? '#0F2A22', accent: this.props.accent ?? '#D4A84B' };
+}
+}
+</script>
+</body>
+</html>

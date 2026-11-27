@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Ekran yazısı – fiyat fişi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1920px; background: #0F2A22; box-sizing: border-box; padding: 260px 230px 480px 90px; display: flex; flex-direction: column; gap: 36px; font-family: 'IBM Plex Mono', monospace">
+<div style="background: #E6D9BF; color: #0F2A22; border-radius: 10px; padding: 44px 48px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 30px; letter-spacing: 3px; color: #4A5A50"><span>FİŞ · 1990</span><span>O ZAMAN</span></div>
+<div style="border-top: 4px dashed #0F2A22; opacity: 0.3"></div>
+<div style="display: flex; justify-content: space-between; font-weight: 500; font-size: 38px"><span>Asgari ücret</span><span>[TUTAR]</span></div>
+<div style="display: flex; justify-content: space-between; font-weight: 500; font-size: 38px"><span>1 döner</span><span>[TUTAR]</span></div>
+<div style="border-top: 4px dashed #0F2A22; opacity: 0.3"></div>
+<div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 76px; line-height: 1; letter-spacing: -2px">= [ADET] döner</div>
+</div>
+<div style="display: flex; align-items: center; gap: 20px; padding-left: 12px">
+<svg width="40" height="70" viewBox="0 0 40 70" aria-hidden="true"><path d="M 20 4 L 20 50" stroke="#D4A84B" stroke-width="6" stroke-dasharray="9 7"></path><polygon points="20,68 4,46 36,46" fill="#D4A84B"></polygon></svg>
+<span style="font-weight: 600; font-size: 30px; letter-spacing: 4px; color: #D4A84B">BUGÜNÜN PARASIYLA</span>
+</div>
+<div style="background: #F4EEE2; color: #0F2A22; border-radius: 10px; padding: 44px 48px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 30px; letter-spacing: 3px; color: #4A5A50"><span>FİŞ · 2026</span><span>BUGÜN</span></div>
+<div style="border-top: 4px dashed #0F2A22; opacity: 0.3"></div>
+<div style="display: flex; justify-content: space-between; font-weight: 500; font-size: 38px"><span>Asgari ücret</span><span>[TUTAR]</span></div>
+<div style="display: flex; justify-content: space-between; font-weight: 500; font-size: 38px"><span>1 döner</span><span>[TUTAR]</span></div>
+<div style="border-top: 4px dashed #0F2A22; opacity: 0.3"></div>
+<div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 76px; line-height: 1; letter-spacing: -2px; color: #9C6B1E">= [ADET] döner</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1920}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

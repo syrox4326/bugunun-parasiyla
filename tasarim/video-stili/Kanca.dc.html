@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Ekran yazısı – kanca kartı</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 1080px; height: 1920px; background: #3A3F3B; font-family: 'Bricolage Grotesque', sans-serif; overflow: hidden">
+<div style="position: absolute; top: 930px; left: 0; width: 1080px; text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 30px; letter-spacing: 3px; color: #A9B0AB">[VİDEO GÖRÜNTÜSÜ]</div>
+<div style="position: absolute; top: 262px; left: 90px; width: 760px; display: flex; align-items: center; gap: 12px">
+<div style="width: 120px; height: 10px; border-radius: 5px; background: #D4A84B"></div>
+<div style="width: 120px; height: 10px; border-radius: 5px; background: #F4EEE2; opacity: 0.35"></div>
+<div style="width: 120px; height: 10px; border-radius: 5px; background: #F4EEE2; opacity: 0.35"></div>
+<div style="margin-left: 8px; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 28px; color: #F4EEE2">1/3</div>
+</div>
+<div style="position: absolute; top: 340px; left: 90px; width: 760px; display: flex; flex-direction: column; align-items: flex-start; gap: 0px">
+<div style="background: #F4EEE2; color: #0F2A22; font-weight: 800; font-size: 76px; line-height: 1; letter-spacing: -2px; padding: 26px 36px; border-radius: 20px 20px 20px 0">1990'DA ASGARİ</div>
+<div style="background: #D4A84B; color: #0F2A22; font-weight: 800; font-size: 104px; line-height: 1; letter-spacing: -3px; padding: 22px 36px 26px; border-radius: 0 20px 20px 20px">KAÇ DÖNER?</div>
+</div>
+<div style="position: absolute; top: 1392px; left: 90px; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 28px; color: #F4EEE2; opacity: 0.85">@bugununparasiyla</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1920}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

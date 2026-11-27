@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Altyazı ve kaynak etiketi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 1080px; height: 1920px; background: #3A3F3B; font-family: 'Bricolage Grotesque', sans-serif; overflow: hidden">
+<div style="position: absolute; top: 760px; left: 0; width: 1080px; text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 30px; letter-spacing: 3px; color: #A9B0AB">[VİDEO GÖRÜNTÜSÜ]</div>
+<div style="position: absolute; top: 262px; left: 90px; display: flex; align-items: center; gap: 14px; background: #0F2A22; border-radius: 999px; padding: 14px 26px">
+<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h12l4 4v12H4z M8 11h8 M8 15h6" fill="none" stroke="#D4A84B" stroke-width="2" stroke-linejoin="round"></path></svg>
+<span style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 26px; letter-spacing: 2px; color: #F4EEE2">KAYNAK: [KAYNAK]</span>
+</div>
+<div style="position: absolute; top: 1110px; left: 90px; width: 760px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<div style="font-weight: 800; font-size: 72px; line-height: 1.05; letter-spacing: -1px; color: #FFFFFF; text-shadow: 0 4px 0 #0F2A22, 0 0 18px rgba(0,0,0,0.55)">Bu maaşla tam</div>
+<div style="font-weight: 800; font-size: 80px; line-height: 1; letter-spacing: -1px; color: #0F2A22; background: #D4A84B; padding: 8px 26px 14px; border-radius: 14px">[ADET] döner</div>
+</div>
+<div style="position: absolute; top: 1392px; left: 90px; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 28px; color: #F4EEE2; opacity: 0.85">@bugununparasiyla</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1920}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

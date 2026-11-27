@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Reel kapağı</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1920px; background: #0F2A22; box-sizing: border-box; padding: 300px 110px; display: flex; flex-direction: column; justify-content: center; gap: 80px; font-family: 'Bricolage Grotesque', sans-serif">
+<div style="display: flex; align-items: center; gap: 22px">
+<svg width="64" height="64" viewBox="-100 -100 200 200" aria-hidden="true"><path d="M 40 -69.28 A 80 80 0 1 1 -40 -69.28" fill="none" stroke="#D4A84B" stroke-width="14" stroke-linecap="round"></path><path d="M -8 -46 L -8 36 Q -8 48 5 46 Q 34 40 38 4" fill="none" stroke="#F4EEE2" stroke-width="16" stroke-linecap="round"></path><path d="M -28 -2 L 22 -21 M -28 18 L 22 -1" fill="none" stroke="#F4EEE2" stroke-width="14" stroke-linecap="round"></path></svg>
+<div style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 30px; letter-spacing: 4px; color: #F4EEE2; flex-grow: 1">BUGÜNÜN PARASIYLA</div>
+<div style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 34px; color: #D4A84B">#01</div>
+</div>
+<div style="position: relative; background: #F4EEE2; border-radius: 28px; padding: 80px 70px 70px; transform: rotate(-2deg); display: flex; flex-direction: column; gap: 24px">
+<div style="position: absolute; top: 34px; right: 40px; width: 34px; height: 34px; border-radius: 50%; background: #0F2A22"></div>
+<div style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 36px; letter-spacing: 2px; color: #3D5248">1990'DA ASGARİ ÜCRETLE</div>
+<div style="border-top: 4px dashed #0F2A22; opacity: 0.25"></div>
+<div style="font-weight: 800; font-size: 180px; line-height: 0.92; letter-spacing: -5px; color: #0F2A22">KAÇ<br><span style="color: {{accent}}; -webkit-text-stroke: 0px">DÖNER?</span></div>
+</div>
+<div style="display: flex; align-items: center; justify-content: center; gap: 24px; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 44px; color: #D4A84B">
+<span>1990</span>
+<svg width="160" height="24" viewBox="0 0 160 24" aria-hidden="true"><path d="M 4 12 L 140 12" stroke="#D4A84B" stroke-width="5" stroke-dasharray="10 8"></path><polygon points="158,12 138,2 138,22" fill="#D4A84B"></polygon></svg>
+<span>BUGÜN</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#9C6B1E","options":["#9C6B1E","#B8862F","#0F2A22"]},"$preview":{"width":1080,"height":1920}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#9C6B1E' };
+}
+}
+</script>
+</body>
+</html>

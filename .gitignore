@@ -1,0 +1,15 @@
+# Gizli bilgiler: ASLA GitHub'a gitmez
+.env
+.env.*
+*.token
+# Ofis verisi veritabanında durur, repoda değil
+veriler/
+# Kişisel devir notu
+CLAUDE-CODE-TALIMAT.md
+# Claude Code'un yerel ayarları
+.claude/settings.local.json
+# Sistem dosyaları
+Thumbs.db
+desktop.ini
+.DS_Store
+node_modules/

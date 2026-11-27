@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Profil resmi B – Monogram</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@144,600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 800px; height: 800px; background: #F3EBDD; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px">
+<div style="font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 330px; line-height: 1; letter-spacing: -14px; color: #13201C">BP</div>
+<svg width="300" height="40" viewBox="0 0 300 40" aria-hidden="true">
+<path d="M 10 20 L 270 20" stroke="{{accent}}" stroke-width="10" stroke-linecap="round"></path>
+<polygon points="296,20 266,4 266,36" fill="{{accent}}"></polygon>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#B8862F","options":["#B8862F","#0F2A22","#C2502E"]},"$preview":{"width":800,"height":800}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#B8862F' };
+}
+}
+</script>
+</body>
+</html>

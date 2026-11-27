@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bugünün Parasıyla Ofisi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, businesslike, a well-run company floor
+   IDEA: the office floor plan — departments are rooms, agents sit at desks
+   PICTURE: the floor plan on the dashboard with live desk lamps (status)
+   COLOUR and TYPE: brand green field, gold accent, cream paper; Manrope + Plex Mono for figures
+   LAYOUT: green top bar, room navigation, one main work surface */
+:root{color-scheme:light dark;
+--bg:light-dark(#F4EEE2,#0A1B16);--panel:light-dark(#FFFFFF,#11291F);--panel2:light-dark(#FBF8F1,#0E2219);
+--ink:light-dark(#13201C,#EEE8DC);--mute:light-dark(#56645D,#A9B5AE);--line:light-dark(#E2DACB,#22402F);
+--green:#0F2A22;--gold:#D4A84B;--goldink:light-dark(#8A5E16,#E2B44C);
+--ok:light-dark(#1F7A4D,#5CC08B);--warn:light-dark(#A4640C,#E9A949);--bad:light-dark(#B03A2E,#F07A6A);--info:light-dark(#2457A6,#7FA8EC)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+.num{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+header{background:var(--green);color:#F4EEE2;display:flex;align-items:center;gap:14px;padding:12px max(3vw,14px)}
+header h1{margin:0;font-size:18px;font-weight:800;letter-spacing:-.2px;flex:1}
+header small{display:block;font-weight:500;font-size:12px;color:#C9D3CC}
+.live{font-size:12px;display:flex;align-items:center;gap:6px;color:#DCE4DE}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.wrap{display:flex;flex-wrap:wrap;align-items:flex-start}
+nav{flex:1 1 230px;max-width:250px;padding:16px 12px;position:sticky;top:0}
+nav .grp{font-size:12px;font-weight:700;color:var(--mute);margin:14px 10px 4px}
+nav a{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;min-height:40px}
+nav a:hover{background:var(--panel)}nav a.on{background:var(--green);color:#F4EEE2}
+nav a .b{font-size:12px;background:var(--gold);color:var(--green);border-radius:99px;padding:0 8px;font-weight:800}
+main{flex:999 1 560px;padding:20px max(3vw,14px) 60px}
+h2{font-size:28px;line-height:1.1;margin:0 0 4px;letter-spacing:-.4px}
+.sub{color:var(--mute);margin:0 0 18px}
+h3{font-size:16px;margin:0 0 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:30px;line-height:1.1}
+.kpi span{color:var(--mute);font-size:13px}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.p-yuksek{color:var(--bad);border-color:currentColor}.p-orta{color:var(--warn);border-color:currentColor}.p-dusuk{color:var(--mute)}
+.empty{color:var(--mute);font-size:14px;padding:14px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.item .t{font-weight:700}.item .m{font-size:13px;color:var(--mute)}
+.btn{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:700;cursor:pointer}
+.btn.pri{background:var(--green);color:#F4EEE2;border-color:var(--green)}
+.btn.gold{background:var(--gold);color:var(--green);border-color:var(--gold)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select,textarea{font-size:16px;min-height:42px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);width:100%}
+label{font-size:13px;font-weight:700;color:var(--mute);display:block;margin-bottom:4px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;align-items:end}
+/* floor plan */
+.floor{background:var(--panel2);border:2px solid var(--green);border-radius:18px;padding:12px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.room{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px;cursor:pointer;text-align:left;width:100%}
+.room:hover{border-color:var(--gold)}
+.room.boss{grid-column:1/-1;background:var(--green);color:#F4EEE2;border-color:var(--green)}
+.room .rn{font-weight:800;font-size:14px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+.desks{display:flex;flex-wrap:wrap;gap:8px}
+.desk{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);font-size:13px;font-weight:600}
+.room.boss .desk{background:#163A2F;border-color:#25503F;color:#F4EEE2}
+.av{width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--green);display:grid;place-items:center;font-weight:800;font-size:12px;position:relative;flex:none}
+.av i{position:absolute;right:-2px;bottom:-2px;width:11px;height:11px;border-radius:50%;border:2px solid var(--panel)}
+.st-calisiyor{background:var(--ok)}.st-bosta{background:#9AA59F}.st-bekliyor{background:var(--warn)}.st-hata{background:var(--bad)}
+/* kanban */
+.kan{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.col{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px}
+.col h3{display:flex;justify-content:space-between}
+.mv{display:flex;gap:6px;margin-top:8px}.mv button{min-height:36px;padding:4px 10px;font-size:13px}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .h{font-size:12px;font-weight:700;color:var(--mute);text-align:center}
+.cal .d{min-height:78px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px;font-size:12px}
+.cal .d.today{border:2px solid var(--gold)}.cal .d.out{opacity:.35}
+.cal .ev{display:block;margin-top:3px;padding:2px 4px;border-radius:5px;background:var(--green);color:#F4EEE2;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cal .ev.yayinda{background:var(--ok)}.cal .ev.ertelendi{background:var(--bad)}
+/* approval preview */
+.phone{width:200px;aspect-ratio:9/16;border-radius:22px;background:#3A3F3B;border:6px solid #1B1F1D;position:relative;flex:none;overflow:hidden}
+.phone .hk{position:absolute;left:12px;top:42px;right:40px;display:flex;flex-direction:column;align-items:flex-start}
+.phone .hk span{background:#F4EEE2;color:#0F2A22;font-weight:800;font-size:15px;line-height:1.1;padding:6px 8px;border-radius:6px}
+.phone .hk span+span{background:#D4A84B;font-size:18px}
+.org{display:flex;flex-direction:column;gap:14px}
+.tier{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.person{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;width:min(100%,270px)}
+.person .who{font-weight:800}.person .ttl{font-size:12px;color:var(--mute)}
+.model{font-size:11px;font-weight:800;padding:1px 7px;border-radius:6px;background:var(--panel2);border:1px solid var(--line)}
+.model.opus{color:var(--goldink);border-color:currentColor}.model.sonnet{color:var(--info);border-color:currentColor}.model.haiku{color:var(--ok);border-color:currentColor}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--mute)}
+.scroll{overflow-x:auto}
+.drawer{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.drawer.on{display:flex}.drawer .card{width:min(720px,100%);max-height:88vh;overflow:auto;border-radius:18px 18px 0 0}
+pre{white-space:pre-wrap;font:14px/1.5 Manrope,sans-serif;margin:0;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px}
+.note{font-size:13px;color:var(--mute)}
+.swatch{width:100%;height:64px;border-radius:10px;border:1px solid var(--line)}
+@media(max-width:820px){nav{max-width:none;flex-basis:100%;position:static;display:flex;overflow-x:auto;gap:6px;padding:10px}nav .grp{display:none}nav a{flex:none}}
+@media(prefers-reduced-motion:no-preference){.st-calisiyor{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{opacity:.45}}}
+</style>
+</head>
+<body>
+<header>
+<svg width="34" height="34" viewBox="-100 -100 200 200" aria-hidden="true"><path d="M 40 -69.28 A 80 80 0 1 1 -40 -69.28" fill="none" stroke="#D4A84B" stroke-width="14" stroke-linecap="round"/><path d="M -8 -46 L -8 36 Q -8 48 5 46 Q 34 40 38 4" fill="none" stroke="#F4EEE2" stroke-width="16" stroke-linecap="round"/><path d="M -28 -2 L 22 -21 M -28 18 L 22 -1" fill="none" stroke="#F4EEE2" stroke-width="14" stroke-linecap="round"/></svg>
+<h1>Bugünün Parasıyla Genel Ofisi<small>Başkan: Kerem Bey · Ofis Başkanı: Okan Bey</small></h1>
+<div class="live"><span class="dot" id="liveDot" style="background:#9AA59F"></span><span id="liveTxt">Bağlanıyor…</span></div>
+</header>
+<div class="wrap">
+<nav id="nav" aria-label="Ofis odaları"></nav>
+<main id="main"><p class="sub">Ofis yükleniyor…</p></main>
+</div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Ayrıntı"><div class="card" id="drawerBody"></div></div>
+<script>
+{
+const ROOMS=[
+{g:'1 · Yönetim Merkezi'},{id:'dashboard',n:'Dashboard'},{id:'gorevler',n:'Görev Yönetimi'},{id:'ekip',n:'Ekip ve Organizasyon'},
+{g:'2 · İçerik Üretim'},{id:'takvim',n:'İçerik Takvimi'},{id:'studyo',n:'İçerik Stüdyosu'},{id:'tasarim',n:'Video ve Görsel Tasarım'},{id:'onay',n:'Onay Merkezi'},
+{g:'3 · Araştırma ve Strateji'},{id:'arastirma',n:'Araştırma Merkezi'},{id:'rakip',n:'Rakip Analiz Merkezi'},{id:'strateji',n:'Strateji Odası'},
+{g:'4 · Analiz ve Yönetim'},{id:'performans',n:'Performans Analizi'},{id:'sistem',n:'Sistem ve Otomasyon'}];
+const DEPTS=[{id:'yonetim',n:'Yönetim Merkezi',room:'gorevler'},{id:'icerik',n:'İçerik Üretim Departmanı',room:'studyo'},{id:'arastirma',n:'Araştırma ve Strateji Departmanı',room:'arastirma'},{id:'analiz',n:'Analiz ve Yönetim Departmanı',room:'performans'}];
+const STAGES=[['fikir','Fikir'],['senaryo','Senaryo'],['tasarim','Tasarım'],['onay','Onayda'],['planli','Planlandı'],['yayinda','Yayında'],['ertelendi','Ertelendi']];
+const STAGE=Object.fromEntries(STAGES);
+const ST={calisiyor:'Çalışıyor',bosta:'Boşta',bekliyor:'Bekliyor',hata:'Hata'};
+const TS={bekliyor:'Bekleyen',devam:'Devam eden',tamam:'Tamamlanan'};
+const PR={yuksek:'Yüksek',orta:'Orta',dusuk:'Düşük'};
+const S={agents:[],tasks:[],contents:[],research:[],competitors:[],metrics:[],automations:[],logs:[],assets:[],strategy:null};
+let db=null,route='dashboard',studyFilter='',resTab='hepsi',calMonth=null;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmtD=s=>{if(!s)return '';const p=String(s).slice(0,10).split('-');return p.length===3?p[2]+'.'+p[1]+'.'+p[0]:esc(s)};
+const fmtT=s=>{if(!s)return '';const d=new Date(s);return isNaN(d)?esc(s):d.toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})};
+const agent=id=>S.agents.find(a=>a.id===id);
+const who=id=>id==='kerem'?'Kerem Bey':(agent(id)?.name||id||'Atanmadı');
+const ini=n=>String(n||'?').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+const mcls=m=>/opus/i.test(m)?'opus':/haiku/i.test(m)?'haiku':/sonnet/i.test(m)?'sonnet':'';
+const av=a=>`<span class="av" aria-hidden="true">${esc(ini(a.name))}<i class="st-${esc(a.status||'bosta')}"></i></span>`;
+const fmtN=n=>n==null||n===''?'–':Number(n).toLocaleString('tr-TR');
+const empty=t=>`<div class="empty">${t}</div>`;
+
+function navHtml(){const onay=S.contents.filter(c=>c.stage==='onay').length;const acil=S.tasks.filter(isUrgent).length;
+return ROOMS.map(r=>r.g?`<div class="grp">${r.g}</div>`:`<a href="#${r.id}" class="${route===r.id?'on':''}">${r.n}${r.id==='onay'&&onay?`<span class="b">${onay}</span>`:''}${r.id==='gorevler'&&acil?`<span class="b">${acil}</span>`:''}</a>`).join('')}
+const isUrgent=t=>t.status!=='tamam'&&(t.urgent||(t.due&&t.due<today()));
+
+function render(){$('#nav').innerHTML=navHtml();const f=VIEWS[route]||VIEWS.dashboard;$('#main').innerHTML=f();}
+
+const deskList=list=>list.length?`<div class="desks">${list.map(a=>`<span class="desk">${av(a)}${esc(a.name)}</span>`).join('')}</div>`:'<span class="note">Henüz kimse yok</span>';
+const VIEWS={
+dashboard(){const t=today();const tasksToday=S.tasks.filter(x=>x.status!=='tamam'&&x.due===t).length;
+const ready=S.contents.filter(c=>c.stage==='planli').length;const prod=S.contents.filter(c=>['senaryo','tasarim'].includes(c.stage)).length;
+const onay=S.contents.filter(c=>c.stage==='onay').length;const urgent=S.tasks.filter(isUrgent);
+const boss=S.agents.filter(a=>a.dept==='baskanlik');const working=S.agents.filter(a=>a.status==='calisiyor');
+return `<h2>Günaydın Kerem Bey</h2><p class="sub">Ofisin şu anki durumu. Bir odaya dokunarak içeri girebilirsiniz.</p>
+<div class="kpis"><div class="kpi"><b class="num">${tasksToday}</b><span>Bugünkü görev</span></div><div class="kpi"><b class="num">${ready}</b><span>Yayına hazır</span></div><div class="kpi"><b class="num">${prod}</b><span>Üretimde</span></div><div class="kpi"><b class="num">${onay}</b><span>Onayınızı bekleyen</span></div><div class="kpi"><b class="num" style="color:${urgent.length?'var(--bad)':'inherit'}">${urgent.length}</b><span>Acil müdahale</span></div></div>
+<div class="floor" aria-label="Ofis kat planı">
+<button class="room boss" data-go="ekip"><div class="rn"><span>Başkanlık Ofisi</span><span class="note" style="color:#C9D3CC">Ofis Başkanı ve operasyon</span></div>${deskList(boss)}</button>
+${DEPTS.map(d=>{const list=S.agents.filter(a=>a.dept===d.id);const busy=list.filter(a=>a.status==='calisiyor').length;return `<button class="room" data-go="${d.room}"><div class="rn"><span>${d.n}</span><span class="chip">${busy}/${list.length} çalışıyor</span></div>${deskList(list)}</button>`}).join('')}
+</div>
+<div class="grid g2" style="margin-top:14px">
+<div class="card"><h3>Claude'un devam eden işleri</h3>${working.length?`<div class="list">${working.map(a=>`<div class="item row">${av(a)}<div><div class="t">${esc(a.name)}</div><div class="m">${esc(a.currentTask||'')}</div></div></div>`).join('')}</div>`:empty('Şu an çalışan agent yok. Zamanlanmış çalışma saatinde masalar dolacak.')}</div>
+<div class="card"><h3>Acil müdahale gerektirenler</h3>${urgent.length?`<div class="list">${urgent.map(x=>`<div class="item"><div class="t">${esc(x.title)}</div><div class="m">${esc(who(x.owner))}${x.due?' · teslim '+fmtD(x.due):''}</div></div>`).join('')}</div>`:empty('Acil bir şey yok.')}</div>
+<div class="card"><h3>Performans · son 7 ve 30 gün</h3>${perfSummary()}</div>
+<div class="card"><h3>Son hareketler</h3>${S.logs.length?`<div class="list">${S.logs.slice(0,7).map(l=>`<div class="item"><div class="m">${fmtT(l.time)} · ${esc(who(l.agent))}</div><div>${esc(l.text)}</div></div>`).join('')}</div>`:empty('Henüz hareket yok.')}</div>
+</div>`},
+gorevler(){const owners=[['kerem','Kerem Bey'],...S.agents.map(a=>[a.id,a.name])];
+const col=s=>{const l=S.tasks.filter(t=>(t.status||'bekliyor')===s).sort((a,b)=>({yuksek:0,orta:1,dusuk:2}[a.priority]??1)-({yuksek:0,orta:1,dusuk:2}[b.priority]??1)||String(a.due||'9').localeCompare(String(b.due||'9')));
+return `<div class="col"><h3>${TS[s]} <span class="chip num">${l.length}</span></h3><div class="list">${l.length?l.map(t=>`<div class="item"><div class="t">${esc(t.title)}</div><div class="m">${esc(who(t.owner))}${t.due?' · '+fmtD(t.due):''}</div><div class="row" style="margin-top:6px"><span class="chip p-${esc(t.priority||'orta')}">${PR[t.priority]||'Orta'}</span>${isUrgent(t)?'<span class="chip p-yuksek">Acil</span>':''}</div>${t.note?`<div class="m" style="margin-top:6px">${esc(t.note)}</div>`:''}<div class="mv">${s!=='bekliyor'?`<button class="btn" data-mv="${esc(t.id)}" data-to="${s==='tamam'?'devam':'bekliyor'}">Geri al</button>`:''}${s!=='tamam'?`<button class="btn pri" data-mv="${esc(t.id)}" data-to="${s==='bekliyor'?'devam':'tamam'}">${s==='bekliyor'?'Başlat':'Tamamla'}</button>`:''}</div></div>`).join(''):empty('Boş')}</div></div>`};
+return `<h2>Görev Yönetimi</h2><p class="sub">Okan Bey görevleri dağıtır; siz de buradan görev ekleyebilirsiniz.</p>
+<form class="card form" id="taskForm" style="margin-bottom:14px"><div style="grid-column:1/-1"><label for="tTitle">Yeni görev</label><input id="tTitle" required placeholder="Ör. Asgari ücret videosunun rakamlarını doğrula"></div>
+<div><label for="tOwner">Sorumlu</label><select id="tOwner">${owners.map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('')}</select></div>
+<div><label for="tPr">Öncelik</label><select id="tPr"><option value="yuksek">Yüksek</option><option value="orta" selected>Orta</option><option value="dusuk">Düşük</option></select></div>
+<div><label for="tDue">Teslim tarihi</label><input id="tDue" type="date"></div><div><button class="btn pri" style="width:100%">Görev ekle</button></div></form>
+<div class="kan">${col('bekliyor')}${col('devam')}${col('tamam')}</div>`},
+ekip(){const by=p=>S.agents.filter(a=>a.reportsTo===p);const card=a=>`<div class="person">${av(a)}<div><div class="who">${esc(a.name)}</div><div class="ttl">${esc(a.title)}</div><div class="row" style="gap:6px;margin-top:4px"><span class="model ${mcls(a.model)}">${esc(a.model)}</span><span class="chip">${ST[a.status]||'Boşta'}</span></div>${a.why?`<div class="note" style="margin-top:4px">${esc(a.why)}</div>`:''}</div></div>`;
+const top=S.agents.filter(a=>!a.reportsTo);const second=top.flatMap(a=>by(a.id));
+return `<h2>Ekip ve Organizasyon</h2><p class="sub">Kim kime bağlı, hangi modelle çalışıyor. Görevler yukarıdan aşağıya dağıtılır.</p>
+${S.agents.length?`<div class="org"><div class="tier"><div class="person" style="background:var(--green);color:#F4EEE2;border-color:var(--green)"><span class="av">KB</span><div><div class="who">Kerem Bey</div><div class="ttl" style="color:#C9D3CC">Kurucu ve Başkan</div></div></div></div>
+<div class="tier">${top.map(card).join('')}</div><div class="tier">${second.map(card).join('')}</div>
+${second.map(m=>{const t=by(m.id);return t.length?`<div class="card"><h3>${esc(m.name)} ekibi</h3><div class="tier" style="justify-content:flex-start">${t.map(card).join('')}</div></div>`:''}).join('')}</div>
+<p class="note" style="margin-top:14px">Opus 5.5: karar, kalite ve strateji gerektiren işler. Sonnet 5.5: araştırma ve yazım. Haiku 5.5: hızlı, tekrarlanan rutin işler.</p>`:empty('Ekip bilgisi yükleniyor ya da henüz eklenmedi.')}`},
+takvim(){if(!calMonth){const d=new Date();calMonth=[d.getFullYear(),d.getMonth()]}const [y,m]=calMonth;const first=new Date(y,m,1);const start=(first.getDay()+6)%7;const days=new Date(y,m+1,0).getDate();const t=today();
+const cells=[];for(let i=0;i<42;i++){const d=new Date(y,m,i-start+1);const iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');const ev=S.contents.filter(c=>c.date===iso);cells.push(`<div class="d ${d.getMonth()!==m?'out':''} ${iso===t?'today':''}"><span class="num">${d.getDate()}</span>${ev.map(c=>`<span class="ev ${esc(c.stage)}" title="${esc(c.title)}">${esc(c.title)}</span>`).join('')}</div>`);if(i>=start+days-1&&i%7===6)break}
+const wk=S.contents.filter(c=>c.date&&c.date>=t).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,10);
+return `<h2>İçerik Takvimi</h2><p class="sub">Planlanan, yayınlanan ve ertelenen Reels paylaşımları.</p>
+<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><button class="btn" data-cal="-1" aria-label="Önceki ay">‹</button><h3 style="margin:0">${first.toLocaleDateString('tr-TR',{month:'long',year:'numeric'})}</h3><button class="btn" data-cal="1" aria-label="Sonraki ay">›</button></div>
+<div class="cal">${['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].map(d=>`<div class="h">${d}</div>`).join('')}${cells.join('')}</div></div>
+<div class="card" style="margin-top:14px"><h3>Yaklaşan paylaşımlar</h3>${wk.length?`<div class="list">${wk.map(c=>`<div class="item row" style="justify-content:space-between"><div><div class="t">${esc(c.title)}</div><div class="m">${fmtD(c.date)}${c.time?' · '+esc(c.time):''} · ${esc(c.pillar||'')}</div></div><span class="chip">${STAGE[c.stage]||esc(c.stage)}</span></div>`).join('')}</div>`:empty('Tarihi belirlenmiş paylaşım yok. Ece Hanım içerik planını hazırladığında burada görünecek.')}</div>`},
+studyo(){const st=['fikir','senaryo','tasarim','onay'];return `<h2>İçerik Stüdyosu</h2><p class="sub">Fikirden onaya kadar her içerik burada üretilir. Ayrıntı için bir karta dokunun.</p>
+<form class="card form" id="ideaForm" style="margin-bottom:14px"><div style="grid-column:span 2"><label for="iTitle">Yeni içerik fikri</label><input id="iTitle" required placeholder="Ör. 2000 yılında bir simit kaç liraydı?"></div><div><button class="btn gold" style="width:100%">Fikir havuzuna ekle</button></div></form>
+<div class="kan">${st.map(s=>{const l=S.contents.filter(c=>c.stage===s);return `<div class="col"><h3>${STAGE[s]} <span class="chip num">${l.length}</span></h3><div class="list">${l.length?l.map(c=>`<button class="item" style="text-align:left;cursor:pointer;width:100%" data-open="${esc(c.id)}"><div class="t">${esc(c.title)}</div><div class="m">${esc(who(c.owner))}${c.pillar?' · '+esc(c.pillar):''}</div>${c.revisionNote?'<span class="chip p-orta" style="margin-top:6px">Revize istendi</span>':''}</button>`).join(''):empty('Boş')}</div></div>`}).join('')}</div>`},
+tasarim(){const st=S.strategy||{};const brand=st.brand||{};const cols=brand.colors||[];const as=S.assets;
+return `<h2>Video ve Görsel Tasarım</h2><p class="sub">Marka renkleri, yazı tipleri, kapak ve video şablonları.</p>
+<div class="grid g2"><div class="card"><h3>Marka renkleri</h3>${cols.length?`<div class="grid g3" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr))">${cols.map(c=>`<div><div class="swatch" style="background:${/^#[0-9a-f]{3,8}$/i.test(c.hex)?c.hex:'#ccc'}"></div><div class="t" style="margin-top:6px">${esc(c.name)}</div><div class="note num">${esc(c.hex)}</div></div>`).join('')}</div>`:empty('Henüz tanımlı değil')}
+<h3 style="margin-top:16px">Yazı tipleri</h3>${(brand.fonts||[]).length?`<div class="list">${brand.fonts.map(f=>`<div class="item"><div class="t">${esc(f.name)}</div><div class="m">${esc(f.use)}</div></div>`).join('')}</div>`:empty('Henüz tanımlı değil')}</div>
+<div class="card"><h3>Tasarım dosyaları ve şablonlar</h3>${as.filter(a=>a.kind!=='kaynak').length?`<div class="list">${as.filter(a=>a.kind!=='kaynak').map(a=>`<div class="item"><div class="t">${/^https:\/\//.test(a.url)?`<a href="${esc(a.url)}">${esc(a.name)}</a>`:esc(a.name)}</div><div class="m">${esc(a.note||'')}</div></div>`).join('')}</div>`:empty('Dosya yok')}
+<h3 style="margin-top:16px">Kullanılan görsel kaynakları</h3>${as.filter(a=>a.kind==='kaynak').length?`<div class="list">${as.filter(a=>a.kind==='kaynak').map(a=>`<div class="item"><div class="t">${esc(a.name)}</div><div class="m">${esc(a.note||'')}</div></div>`).join('')}</div>`:empty('Henüz kaynak kullanılmadı. Her görselin lisansı burada kayıt altına alınacak.')}</div></div>
+<div class="card" style="margin-top:14px"><h3>Reels taslakları</h3>${S.contents.filter(c=>c.stage==='tasarim').length?`<div class="list">${S.contents.filter(c=>c.stage==='tasarim').map(c=>`<button class="item" style="text-align:left;width:100%;cursor:pointer" data-open="${esc(c.id)}"><div class="t">${esc(c.title)}</div><div class="m">${esc(c.designNote||'Tasarım aşamasında')}</div></button>`).join('')}</div>`:empty('Tasarım aşamasında içerik yok.')}</div>`},
+onay(){const l=S.contents.filter(c=>c.stage==='onay');return `<h2>Onay Merkezi</h2><p class="sub">Zeynep Hanım'ın kalite kontrolünden geçen içerikler son onayınız için burada bekler. Onaylamadan hiçbir şey yayınlanmaz.</p>
+${l.length?`<div class="list">${l.map(c=>`<div class="card row" style="align-items:flex-start;gap:16px"><div class="phone" aria-label="Kapak önizlemesi"><div class="hk"><span>${esc(c.coverTop||'')}</span><span>${esc(c.coverBottom||c.title)}</span></div></div>
+<div style="flex:1 1 280px"><h3>${esc(c.title)}</h3><div class="note">${c.date?'Planlanan tarih '+fmtD(c.date)+' · ':''}${esc(c.pillar||'')}</div>
+${c.hook?`<label style="margin-top:10px">Kanca</label><pre>${esc(c.hook)}</pre>`:''}${c.caption?`<label style="margin-top:10px">Açıklama</label><pre>${esc(c.caption)}</pre>`:''}${c.sources?`<label style="margin-top:10px">Kaynaklar</label><pre>${esc(c.sources)}</pre>`:''}
+<div class="row" style="margin-top:12px"><button class="btn" data-open="${esc(c.id)}">Tam senaryo</button><button class="btn pri" data-approve="${esc(c.id)}">Onayla</button></div>
+<label for="rev-${esc(c.id)}" style="margin-top:10px">Düzenleme talebi</label><textarea id="rev-${esc(c.id)}" rows="2" placeholder="Ör. Kancayı daha merak uyandırıcı yap"></textarea><button class="btn" style="margin-top:6px" data-revise="${esc(c.id)}">Revize iste</button></div></div>`).join('')}</div>`:empty('Onay bekleyen içerik yok.')}`},
+arastirma(){const tabs=[['hepsi','Hepsi'],['trend','Trendler'],['viral','Viral Reels'],['nis','Niş'],['gundem','Güncel konular'],['fikir','Fikir havuzu']];const l=S.research.filter(r=>resTab==='hepsi'||r.type===resTab);
+return `<h2>Araştırma Merkezi</h2><p class="sub">Ayşe Hanım ve Emre Bey'in bulguları.</p><div class="row" style="margin-bottom:12px">${tabs.map(t=>`<button class="btn ${resTab===t[0]?'pri':''}" data-rtab="${t[0]}">${t[1]}</button>`).join('')}</div>
+${l.length?`<div class="grid g2">${l.map(r=>`<div class="card"><div class="row" style="justify-content:space-between"><span class="chip">${esc((tabs.find(t=>t[0]===r.type)||[,''])[1])}</span><span class="note">${fmtD(r.date)} · ${esc(who(r.by))}</span></div><h3 style="margin-top:8px">${esc(r.title)}</h3><div>${esc(r.note||'')}</div>${r.url&&/^https:\/\//.test(r.url)?`<a href="${esc(r.url)}">Kaynağa git</a>`:''}</div>`).join('')}</div>`:empty('Bu başlıkta henüz araştırma yok.')}`},
+rakip(){const l=S.competitors;return `<h2>Rakip Analiz Merkezi</h2><p class="sub">Gizem Hanım'ın takip ettiği hesaplar.</p>
+${l.length?`<div class="card scroll"><table><thead><tr><th>Hesap</th><th>Takipçi</th><th>Paylaşım sıklığı</th><th>Formatlar</th><th>En başarılı gönderi</th><th>Bizimle karşılaştırma</th></tr></thead><tbody>${l.map(c=>`<tr><td><b>${esc(c.handle)}</b><div class="note">${esc(c.note||'')}</div></td><td class="num">${fmtN(c.followers)}</td><td>${esc(c.freq||'–')}</td><td>${esc(c.formats||'–')}</td><td>${esc(c.best||'–')}</td><td>${esc(c.compare||'–')}</td></tr>`).join('')}</tbody></table></div>`:empty('Rakip listesi henüz oluşturulmadı.')}`},
+strateji(){const s=S.strategy;if(!s)return `<h2>Strateji Odası</h2>${empty('Strateji belgesi henüz yazılmadı.')}`;
+const sec=(t,b)=>`<div class="card"><h3>${t}</h3>${b}</div>`;const ul=a=>(a||[]).length?`<div class="list">${a.map(x=>`<div class="item">${typeof x==='string'?esc(x):`<div class="t">${esc(x.name)}</div><div class="m">${esc(x.desc||'')}</div>`}</div>`).join('')}</div>`:empty('Henüz yazılmadı');
+return `<h2>Strateji Odası</h2><p class="sub">Murat Bey'in hesabın uzun vadeli planı. Son güncelleme ${fmtT(s.updatedAt)}.</p>
+<div class="grid g2">${sec('Konsept',`<div>${esc(s.concept||'')}</div>`)}${sec('Hedef kitle profili',s.audience?`<div>${esc(s.audience)}</div>`:empty('Henüz yazılmadı'))}${sec('İçerik sütunları',ul(s.pillars))}${sec('Marka kimliği',`<div>${esc((s.brand||{}).voice||'')}</div>`)}${sec('Büyüme stratejisi',s.growth?`<div>${esc(s.growth)}</div>`:empty('Henüz yazılmadı'))}${sec('Aylık hedefler',ul(s.goals))}</div>`},
+performans(){const m=[...S.metrics].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+return `<h2>Performans Analizi</h2><p class="sub">Yayınlanan içeriklerin gerçek sonuçları. Rakamlar yalnızca Instagram'dan gelir, tahmin edilmez.</p>
+<div class="card" style="margin-bottom:14px">${perfSummary()}</div>
+${m.length?`<div class="card scroll"><table><thead><tr><th>Gönderi</th><th>Tarih</th><th>Görüntülenme</th><th>Erişim</th><th>Ort. izlenme</th><th>Etkileşim</th><th>Kaydetme</th><th>Paylaşım</th><th>Yeni takipçi</th></tr></thead><tbody>${m.map(r=>`<tr><td>${esc(r.title)}</td><td>${fmtD(r.date)}</td><td class="num">${fmtN(r.views)}</td><td class="num">${fmtN(r.reach)}</td><td class="num">${r.avgWatch!=null?esc(r.avgWatch)+' sn':'–'}</td><td class="num">${r.engRate!=null?'%'+esc(r.engRate):'–'}</td><td class="num">${fmtN(r.saves)}</td><td class="num">${fmtN(r.shares)}</td><td class="num">${fmtN(r.follows)}</td></tr>`).join('')}</tbody></table></div>`:empty('Henüz veri yok. Instagram bağlantısı kurulup ilk video yayınlandığında Can Bey burayı dolduracak.')}`},
+sistem(){const a=S.automations;const errs=S.logs.filter(l=>l.level==='hata');const ints=(S.strategy||{}).integrations||[];
+return `<h2>Sistem ve Otomasyon Merkezi</h2><p class="sub">Tolga Bey'in sorumluluğundaki teknik altyapı.</p>
+<div class="grid g2"><div class="card"><h3>Bağlantılar</h3>${ints.length?`<div class="list">${ints.map(i=>`<div class="item row" style="justify-content:space-between"><div><div class="t">${esc(i.name)}</div><div class="m">${esc(i.note||'')}</div></div><span class="chip" style="color:${i.ok?'var(--ok)':'var(--bad)'};border-color:currentColor">${i.ok?'Bağlı':'Bağlı değil'}</span></div>`).join('')}</div>`:empty('Bağlantı yok')}</div>
+<div class="card"><h3>Hata kayıtları</h3>${errs.length?`<div class="list">${errs.slice(0,10).map(l=>`<div class="item"><div class="m">${fmtT(l.time)} · ${esc(who(l.agent))}</div><div>${esc(l.text)}</div></div>`).join('')}</div>`:empty('Hata yok.')}</div></div>
+<div class="card scroll" style="margin-top:14px"><h3>Otomatik ve zamanlanmış görevler</h3>${a.length?`<table><thead><tr><th>Görev</th><th>Agent</th><th>Ne zaman</th><th>Durum</th><th>Son çalışma</th></tr></thead><tbody>${a.map(x=>`<tr><td><b>${esc(x.name)}</b><div class="note">${esc(x.note||'')}</div></td><td>${esc(who(x.agent))}</td><td>${esc(x.schedule||'')}</td><td><span class="chip" style="color:${x.status==='aktif'?'var(--ok)':'var(--warn)'};border-color:currentColor">${x.status==='aktif'?'Aktif':'Kurulmadı'}</span></td><td>${x.lastRun?fmtT(x.lastRun):'–'}</td></tr>`).join('')}</tbody></table>`:empty('Otomasyon yok')}</div>`}
+};
+function perfSummary(){if(!S.metrics.length)return empty('Instagram bağlı olmadığı için henüz performans verisi yok. Rakam uydurmuyoruz; bağlantı kurulunca gerçek veriler gelecek.');
+const now=Date.now();const sum=(days,k)=>S.metrics.filter(r=>now-new Date(r.date)<=days*864e5).reduce((s,r)=>s+(Number(r[k])||0),0);
+return `<div class="kpis" style="margin:0">${[['Görüntülenme · 7g',sum(7,'views')],['Görüntülenme · 30g',sum(30,'views')],['Yeni takipçi · 7g',sum(7,'follows')],['Yeni takipçi · 30g',sum(30,'follows')]].map(k=>`<div class="kpi"><b class="num">${fmtN(k[1])}</b><span>${k[0]}</span></div>`).join('')}</div>`}
+
+function openContent(id){const c=S.contents.find(x=>x.id===id);if(!c)return;const f=(l,v)=>v?`<label style="margin-top:12px">${l}</label><pre>${esc(v)}</pre>`:'';
+$('#drawerBody').innerHTML=`<div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(c.title)}</h3><button class="btn" data-close aria-label="Kapat">Kapat</button></div><div class="note">${STAGE[c.stage]||''} · ${esc(who(c.owner))}${c.pillar?' · '+esc(c.pillar):''}</div>
+${f('Düzenleme talebi',c.revisionNote)}${f('Kanca alternatifleri',c.hooks)}${f('Kanca',c.hook)}${f('Senaryo',c.script)}${f('Ekran yazıları',c.onscreen)}${f('Açıklama',c.caption)}${f('Hashtagler',c.hashtags)}${f('Kaynaklar ve hesaplama',c.sources)}${f('Tasarım notu',c.designNote)}${f('Revizyon geçmişi',c.history)}
+${!c.hook&&!c.script?'<p class="note" style="margin-top:12px">Bu içerik henüz fikir aşamasında. Senaryo yazıldığında burada görünecek.</p>':''}`;$('#drawer').classList.add('on');$('#drawerBody [data-close]').focus()}
+function closeDrawer(){$('#drawer').classList.remove('on')}
+
+async function write(path,data,isNew){if(!db){alert2('Veritabanına bağlanılamadı.');return}try{isNew?await db.doc(path).set(data):await db.doc(path).update(data)}catch(e){alert2('Kaydedilemedi: '+(e&&e.code||'hata'))}}
+function alert2(t){$('#liveTxt').textContent=t}
+async function log(text){if(!db)return;try{await db.collection('logs').add({time:new Date().toISOString(),agent:'kerem',text,level:'bilgi'})}catch(e){}}
+
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-go],[data-mv],[data-open],[data-close],[data-approve],[data-revise],[data-rtab],[data-cal]');if(!t){if(e.target.id==='drawer')closeDrawer();return}
+if(t.dataset.go){location.hash=t.dataset.go}
+else if(t.dataset.mv){const task=S.tasks.find(x=>x.id===t.dataset.mv);await write('tasks/'+t.dataset.mv,{status:t.dataset.to,updatedAt:new Date().toISOString()});if(task)log(`"${task.title}" görevi: ${TS[t.dataset.to]}`)}
+else if(t.dataset.open){openContent(t.dataset.open)}
+else if(t.dataset.close!==undefined){closeDrawer()}
+else if(t.dataset.approve){const c=S.contents.find(x=>x.id===t.dataset.approve);await write('contents/'+t.dataset.approve,{stage:'planli',approvedAt:new Date().toISOString(),revisionNote:''});if(c)log(`"${c.title}" onaylandı`)}
+else if(t.dataset.revise){const id=t.dataset.revise;const v=document.getElementById('rev-'+id).value.trim();if(!v){document.getElementById('rev-'+id).focus();return}const c=S.contents.find(x=>x.id===id);await write('contents/'+id,{stage:'senaryo',revisionNote:v,history:((c&&c.history)?c.history+'\n':'')+today()+' · Kerem Bey: '+v});if(c)log(`"${c.title}" için revize istendi`)}
+else if(t.dataset.rtab){resTab=t.dataset.rtab;render()}
+else if(t.dataset.cal){let [y,m]=calMonth;m+=Number(t.dataset.cal);if(m<0){m=11;y--}if(m>11){m=0;y++}calMonth=[y,m];render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+document.addEventListener('submit',async e=>{e.preventDefault();if(e.target.id==='taskForm'){const title=$('#tTitle').value.trim();if(!title)return;await write('tasks/'+'t'+Date.now(),{title,owner:$('#tOwner').value,priority:$('#tPr').value,due:$('#tDue').value||'',status:'bekliyor',createdAt:new Date().toISOString(),createdBy:'kerem'},true);log(`Yeni görev: "${title}"`)}
+if(e.target.id==='ideaForm'){const title=$('#iTitle').value.trim();if(!title)return;await write('contents/'+'c'+Date.now(),{title,stage:'fikir',owner:'kerem',createdAt:new Date().toISOString()},true);log(`Fikir havuzuna eklendi: "${title}"`)}});
+
+function setRoute(){const h=location.hash.slice(1);route=VIEWS[h]?h:'dashboard';render();window.scrollTo(0,0)}
+window.addEventListener('hashchange',setRoute);setRoute();
+
+(async()=>{const timer=setTimeout(()=>{$('#liveDot').style.background='var(--warn)';$('#liveTxt').textContent='Veriye ulaşılamıyor, tekrar deneniyor'},10000);
+try{db=await window.claude?.use?.('db')}catch(e){db=null}
+if(!db){clearTimeout(timer);$('#liveDot').style.background='var(--bad)';$('#liveTxt').textContent='Veritabanı bu görünümde açılamadı';return}
+const map={agents:'agents',tasks:'tasks',contents:'contents',research:'research',competitors:'competitors',metrics:'metrics',automations:'automations',logs:'logs',assets:'assets'};
+for(const [k,c] of Object.entries(map)){let q=db.collection(c);if(k==='logs')q=q.orderBy('time','desc').limit(60);
+q.onSnapshot(snap=>{S[k]=snap.docs.map(d=>({id:d.id,...d.data()}));if(k==='agents')S.agents.sort((a,b)=>(a.order||99)-(b.order||99));if(!snap.metadata.fromCache){clearTimeout(timer);$('#liveDot').style.background='#5CC08B';$('#liveTxt').textContent='Canlı'}render()},err=>{clearTimeout(timer);$('#liveDot').style.background='var(--bad)';$('#liveTxt').textContent='Bağlantı koptu'})}
+db.doc('meta/strategy').onSnapshot(d=>{S.strategy=d.exists?d.data():null;render()},()=>{})})();
+}
+</script>
+</body>
+</html>
