@@ -1,5 +1,5 @@
-// Basit çevrimdışı kabuk: önce ağ, ağ yoksa son kayıtlı sürüm. Veri (Supabase) asla önbelleğe alınmaz.
-const CACHE = 'bp-ofis-v1';
+﻿// Basit Ã§evrimdÄ±ÅŸÄ± kabuk: Ã¶nce aÄŸ, aÄŸ yoksa son kayÄ±tlÄ± sÃ¼rÃ¼m. Veri (Supabase) asla Ã¶nbelleÄŸe alÄ±nmaz.
+const CACHE = 'bp-ofis-v2';
 const SHELL = ['./', './index.html', './app.js', './ofis3d.js', './config.js', './manifest.webmanifest', './icon.svg', './icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
