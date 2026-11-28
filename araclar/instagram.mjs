@@ -3,6 +3,7 @@
 // Can Bey (analiz) ve Tolga Bey (sistem) kullanır. Anahtarlar yalnızca .env dosyasında durur:
 //   IG_USER_ID=...        IG_ACCESS_TOKEN=...
 // Kaynak: developers.facebook.com/docs/instagram-platform (25.11.2026'da kontrol edildi, sürüm v27.0)
+// Not (28.11.2026): yeni Meta uygulamalarında yalnızca "Unified Login" var; araç iki anahtar türünü de tanır.
 //
 // Komutlar:
 //   node araclar/instagram.mjs kontrol                 bağlantıyı test eder (hesap adı, takipçi)
@@ -17,8 +18,10 @@ import { depo, kayit } from './ofis.mjs';
 
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SURUM = 'v27.0';
-const API = `https://graph.instagram.com/${SURUM}`;
 const ID = process.env.IG_USER_ID, TOKEN = process.env.IG_ACCESS_TOKEN;
+// Anahtar türüne göre adres: "IGAA..." Instagram Login (graph.instagram.com), "EAA..." Unified/Facebook Login (graph.facebook.com).
+const FB = /^EAA/.test(TOKEN || '');
+const API = `https://graph.${FB ? 'facebook' : 'instagram'}.com/${SURUM}`;
 
 function gerekli() { if (!ID || !TOKEN) { console.error('IG_USER_ID ve IG_ACCESS_TOKEN .env dosyasında yok. Bkz. REHBER/4-instagram-baglantisi.md'); process.exit(1); } }
 async function ig(yol, params = {}, method = 'GET') {
@@ -32,11 +35,12 @@ async function ig(yol, params = {}, method = 'GET') {
 const bekle = ms => new Promise(r => setTimeout(r, ms));
 
 async function kontrol() {
-  const j = await ig('me', { fields: 'user_id,username,followers_count,media_count,account_type' });
-  console.log(`Bağlı: @${j.username} · ${j.account_type} · takipçi ${j.followers_count} · gönderi ${j.media_count}`);
+  const j = await ig(ID, { fields: 'username,followers_count,media_count' });
+  console.log(`Bağlı (${FB ? 'Unified Login' : 'Instagram Login'}): @${j.username} · takipçi ${j.followers_count} · gönderi ${j.media_count}`);
 }
 
 async function anahtarYenile() {
+  if (FB) { console.log('Bu anahtar türü (Unified Login) bu komutla yenilenmez. Süresini Meta panelinden kontrol edin; REHBER/4-instagram-baglantisi.md'); return; }
   const j = await ig('https://graph.instagram.com/refresh_access_token', { grant_type: 'ig_refresh_token' });
   const f = path.join(KOK, '.env');
   const env = fs.readFileSync(f, 'utf8').replace(/^IG_ACCESS_TOKEN=.*$/m, `IG_ACCESS_TOKEN=${j.access_token}`);

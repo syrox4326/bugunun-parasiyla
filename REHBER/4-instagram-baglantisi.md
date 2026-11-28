@@ -36,3 +36,16 @@
 - **İstatistik:** `node araclar/instagram.mjs istatistik`: Can Bey her gün gerçek veriyi Performans Analizi odasına yazar. 100 takipçinin altındaki hesaplarda bazı rakamları Instagram hiç vermez; o alanlar boş kalır, tahmin edilmez.
 - **Anahtar yenileme:** `node araclar/instagram.mjs anahtar-yenile` her ay bir kez çalışmalı (zamanlanmış çalışmaya eklenecek). 60 gün yenilenmezse anahtar ölür, B-4'ü tekrarlamak gerekir.
 - **Yayınlama:** yalnızca Onay Merkezi'nde **Onayla** dediğiniz içerik yayınlanabilir; araç onaysız içeriği reddeder. Instagram videoyu herkese açık bir internet adresinden çeker. Video barındırma yöntemini ilk video hazır olunca birlikte seçeceğiz (Supabase Storage ücretsiz katmanı bir seçenek). Günlük sınır 100 gönderi.
+
+## Güncel durum (28.11.2026)
+Meta ekranları rehberin yukarıdaki kısmından farklı çıktı. Yapılanlar ve öğrenilenler:
+- Meta geliştirici kaydı tamam. Uygulama: **Bugunun Parasiyla Ofis** (kimlik 1493520846064019), işletme portföyü: **Bugünün Parasıyla**.
+- Yeni uygulamalarda "Instagram Login" yolu yok, yalnızca **Unified Login** ve **Facebook Login** var. `araclar/instagram.mjs` iki anahtar türünü de tanır.
+- Instagram hesabı (bugununparasiyla_) uygulamaya **Instagram Tester** olarak eklendi ve davet kabul edildi.
+- Panelde "Add account" düğmesi döngüye giriyor (yine kişi ekleme penceresi açılıyor).
+- Hesabı portföye eklerken Meta şu hatayı veriyor: *"Bu Instagram profili, kısıtlaması olan başka bir işletme portfolyosunda olduğundan eklenemez."* Hesap, büyük ihtimalle Profesyonel'e geçerken Instagram'ın kendiliğinden açtığı başka bir portföye bağlı.
+
+### Sonraki seçenekler
+1. **Instagram uygulamasında kontrol:** Ayarlar > Hesaplar Merkezi > (Bağlı deneyimler / İşletme) bölümünden hesabın bağlı olduğu portföyü bulup oradan çıkarmak, sonra yeniden eklemek.
+2. **Facebook sayfası yolu:** ücretsiz bir "Bugünün Parasıyla" Facebook sayfası açıp Instagram'ı ona bağlamak, anahtarı "Facebook Login" yolundan almak.
+3. **Beklemek:** yeni hesaplardaki kısıtlamalar çoğu zaman birkaç gün içinde kalkar. İlk Reels yayınlanmadan istatistik zaten olmayacağı için acil değil.
